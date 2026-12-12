@@ -1,0 +1,28 @@
+{
+  "name": "thommic-tech-website",
+  "version": "1.9.0",
+  "private": true,
+  "description": "THOMMIC TECH website with a verified, guard-railed customer assistant (free local mode + optional generative AI)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check lib/bms-validation.js && node tests/test-bms-validation.js && node --check lib/assistant-core.js && node --check js/thommic-knowledge.js && node --check js/thommic-safety.js && node --check js/thommic-ai-config.js && node --check js/thommic-ai-local.js && node --check js/thommic-ai.js && node tests/test-local-assistant.js && node tests/test-conversation.js && node tests/test-guardrails.js && node tests/test-server-pipeline.js && node tests/test-hybrid-mode.js && node tests/test-forms.js && node --check js/i18n.js && node tests/test-i18n.js",
+    "eval:live": "node tests/eval-live.js",
+    "build": "python3 tools/build-sw.py && node tools/set-domain.js --reapply",
+    "set-domain": "node tools/set-domain.js",
+    "admin:create": "node setup-admin.js",
+    "check:server": "node --check server.js",
+    "check:admin": "node --check admin/admin.js",
+    "check:admin-workspaces": "node tests/test-bms-workspaces.js && node --check admin/admin.js && node tests/test-bms-catalogue.js && node tests/test-bms-finance.js && node tests/test-bms-staff-rbac.js",
+    "check:catalogue": "node tests/test-bms-catalogue.js && node --check server.js && node --check admin/admin.js",
+    "check:finance": "node tests/test-bms-finance.js && node --check server.js && node --check admin/admin.js",
+    "check:staff-rbac": "node tests/test-bms-staff-rbac.js && node --check server.js && node --check admin/admin.js",
+    "check:ai-analytics-system": "node tests/test-bms-ai-analytics-system.js && node --check server.js && node --check admin/admin.js",
+    "check:release": "node tests/test-db-tls.js && node tests/test-admin-csrf.js && node tests/test-bms-data-protection.js && node tests/test-bms-crm-lifecycle.js && node tests/test-bms-project-delivery.js && node tests/test-bms-finance-completion.js && node --check config/db.js && node --check server.js && node --check lib/bms-validation.js && node --check admin/admin.js && node tests/test-bms-validation.js && node tests/test-bms-hardening.js && node tests/test-bms-workspaces.js && node tests/test-bms-catalogue.js && node tests/test-bms-finance.js && node tests/test-bms-staff-rbac.js && node tests/test-bms-ai-analytics-system.js && node tests/test-bms-completion.js && node tests/test-local-assistant.js && node tests/test-conversation.js && node tests/test-guardrails.js && node tests/test-forms.js && node tests/test-hybrid-mode.js && node tests/test-i18n.js && node tests/test-audit-fixes.js && node tests/test-batch-08-enterprise.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}

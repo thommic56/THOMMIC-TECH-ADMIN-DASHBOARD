@@ -1,0 +1,16 @@
+'use strict';
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const server=fs.readFileSync('server.js','utf8');
+const migration=fs.readFileSync('db/migrations/011_finance_conversion_and_statements.sql','utf8');
+assert.ok(server.includes("route.match(/^\\/quotations\\/(\\d+)\\/convert$/)"),'Quotation conversion endpoint missing.');
+assert.ok(server.includes("q.status!=='approved'"),'Only approved quotations may be converted.');
+assert.ok(server.includes('FROM quotations WHERE id=$1 FOR UPDATE'),'Quotation conversion must lock the source quotation.');
+assert.ok(server.includes('converted_invoice_id=$1,converted_at=NOW()'),'Conversion must persist a permanent invoice link.');
+assert.ok(server.includes("route.match(/^\\/statements\\/(\\d+)$/)"),'Customer statement endpoint missing.');
+assert.ok(server.includes('GROUP BY i.currency ORDER BY i.currency'),'Customer statement totals must remain separated by currency.');
+assert.ok(server.includes('A converted quotation is locked to preserve its invoice history.'),'Converted quotations must not be altered.');
+assert.ok(migration.includes('FOREIGN KEY(converted_invoice_id) REFERENCES invoices(id) ON DELETE RESTRICT'));
+assert.ok(migration.includes('CREATE UNIQUE INDEX IF NOT EXISTS quotations_converted_invoice_uidx'));
+assert.ok(migration.includes("'011_finance_conversion_and_statements'"));
+console.log('TT-BMS finance completion checks passed.');

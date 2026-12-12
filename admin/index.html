@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin Dashboard | THOMMIC TECH</title>
+  <link rel="icon" href="/assets/icons/favicon.png">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <section id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">T</div><p class="eyebrow">THOMMIC TECH</p>
+      <h1>Welcome back</h1><p class="muted">Sign in to your business dashboard.</p>
+      <label>Email address<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <button class="primary full" type="submit">Sign in</button><p id="loginError" class="error" role="alert"></p>
+      <a class="back-link" href="/">← Back to website</a>
+    </form>
+  </section>
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <a class="brand" href="/admin/"><span class="brand-mark small">T</span><span>THOMMIC <b>TECH</b><small>ADMIN CONSOLE</small></span></a>
+      <nav id="sideNav">
+        <button class="nav-item active" data-page="overview">▦ <span>Overview</span></button>
+        <button class="nav-item" data-page="inquiries">✉ <span>Enquiries</span><i id="pendingBadge"></i></button>
+        <button class="nav-item" data-page="customers">♙ <span>Customers</span></button>
+        <button class="nav-item" data-page="projects">▣ <span>Projects</span></button>
+        <button class="nav-item" data-page="quotations">▤ <span>Quotations</span></button>
+        <button class="nav-item" data-page="invoices">▧ <span>Invoices</span></button>
+        <button class="nav-item" data-page="payments">＄ <span>Payments</span></button>
+        <button class="nav-item" data-page="reports">▥ <span>Financial reports</span></button>
+        <button class="nav-item" data-page="expenses">− <span>Expenses</span></button>
+        <button class="nav-item" data-page="notifications">♢ <span>Notifications</span></button>
+        <button class="nav-item" data-page="documents">◫ <span>Documents</span></button>
+        <button class="nav-item" data-page="services">⚙ <span>Services</span></button>
+        <button class="nav-item" data-page="portfolio">▣ <span>Portfolio</span></button>
+        <button class="nav-item" data-page="website-content">▤ <span>Website content</span></button>
+        <button class="nav-item" data-page="conversations">☷ <span>AI conversations</span></button>
+        <button class="nav-item" data-page="ai-analytics">◉ <span>AI analytics</span></button>
+        <button class="nav-item" data-page="business-reports">▥ <span>Business reports</span></button>
+        <button class="nav-item" data-page="project-profitability">▧ <span>Project profitability</span></button>
+        <button class="nav-item" data-page="system-health" data-admin-only="true">⚙ <span>System health</span></button>
+        <button class="nav-item" data-page="activity">◷ <span>Activity log</span></button>
+        <button class="nav-item" data-page="staff" data-admin-only="true">♙ <span>Staff & permissions</span></button>
+      </nav>
+      <div class="sidebar-bottom"><a href="/" target="_blank" rel="noopener">↗ View website</a><button id="accountBtn" class="logout" type="button">⚿ Account & security</button><button id="logoutBtn" class="logout">⇥ Sign out</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">BUSINESS MANAGEMENT</p><h1 id="pageTitle">Overview</h1></div><div class="user-pill"><span class="online-dot"></span><span id="adminLabel">Administrator</span></div></header>
+      <div id="notice" class="notice hidden"></div>
+      <section id="content" aria-live="polite"><div class="loading">Loading dashboard…</div></section>
+    </main>
+  </div>
+  <script src="/admin/admin.js?v=20261212-data-protection-b04" defer></script>
+</body></html>
